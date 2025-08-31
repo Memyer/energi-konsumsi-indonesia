@@ -1,0 +1,1 @@
+Tambahkan gambar ke laporan dengan menyisipkan path relatif dari folder figures/ setelah pipeline dijalankan.
