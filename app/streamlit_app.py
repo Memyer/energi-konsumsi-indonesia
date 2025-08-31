@@ -13,13 +13,29 @@ def load_clean_data(path: str):
     return df
 
 DATA_PATH = 'data/energi_kalori_provinsi.csv'
+
+# Check if we have processed data, otherwise show error with helpful message
 if not Path(DATA_PATH).exists():
-    st.warning('File data belum tersedia di data/energi_kalori_provinsi.csv')
-else:
+    st.error('❌ File data belum tersedia di data/energi_kalori_provinsi.csv')
+    st.info('💡 **Cara menjalankan dashboard:**')
+    st.code('''
+    1. Jalankan notebook terlebih dahulu:
+       notebooks/01_eda_konsumsi_energi.ipynb
+       
+    2. Atau jalankan CLI:
+       python -m src.pipeline --data data/energi_kalori_provinsi.csv --year 2024 --export figures/
+    ''')
+    st.stop()
+
+try:
     df = load_clean_data(DATA_PATH)
+    # Fix column name if needed (from notebook preprocessing)
+    if 'konsumsi_energi_kkal_kap_hari' in df.columns:
+        df = df.rename(columns={'konsumsi_energi_kkal_kap_hari': 'konsumsi_energi_kkal_per_kap_per_hari'})
+    
     tahun_opsi = sorted(df['tahun'].dropna().unique())
     prov_opsi = sorted(df['nama_provinsi'].dropna().unique())
-
+    
     with st.sidebar:
         tahun = st.selectbox('Pilih Tahun', tahun_opsi, index=len(tahun_opsi)-1)
         prov = st.selectbox('Pilih Provinsi', prov_opsi, index=0)
@@ -28,7 +44,7 @@ else:
     rank_df = pipeline.rank_provinces(df, tahun)
     prov_row = rank_df[rank_df['nama_provinsi'] == prov]
     nasional = pipeline.national_trend(df)
-    nilai_nasional = float(nasional[nasional['tahun']==tahun]['konsumsi_rata2_nasional']) if tahun in nasional['tahun'].values else float('nan')
+    nilai_nasional = float(nasional[nasional['tahun']==tahun]['konsumsi_rata2_nasional'].iloc[0]) if tahun in nasional['tahun'].values else float('nan')
 
     col1, col2, col3 = st.columns(3)
     if not prov_row.empty:
@@ -55,3 +71,7 @@ else:
     # Ranking table
     st.subheader(f'Ranking {tahun}')
     st.dataframe(rank_df[['rank','nama_provinsi','konsumsi_energi_kkal_per_kap_per_hari']].set_index('rank'))
+    
+except Exception as e:
+    st.error(f'❌ Error loading data: {e}')
+    st.stop()

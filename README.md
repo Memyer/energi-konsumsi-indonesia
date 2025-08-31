@@ -40,6 +40,25 @@ Proyek ini menyediakan pipeline analisis reproducible untuk data konsumsi energi
 
 ![Forecast](figures/forecast_2025.png)
 
+## 🌐 Interactive Dashboard
+
+Dashboard Streamlit menyediakan eksplorasi data interaktif dengan filtering real-time berdasarkan tahun dan provinsi.
+
+![Dashboard Screenshot](figures/dashboard_screenshot.png)
+
+**Dashboard Features:**
+- 📊 **Real-time Metrics**: Konsumsi provinsi, ranking nasional, rata-rata nasional
+- 📈 **Interactive Charts**: Tren nasional dan perbandingan provinsi vs nasional  
+- 📋 **Dynamic Tables**: Ranking lengkap semua provinsi per tahun
+- 🎛️ **Filters**: Dropdown selection untuk tahun (2018-2024) dan provinsi (34 provinsi)
+- 🔄 **Live Updates**: Data dan visualisasi update otomatis saat filter berubah
+
+### Dashboard Insights dari Screenshot:
+- **Aceh 2024**: 2,069 kkal (Rank #14 nasional)
+- **Tren Nasional**: Relatif stabil dengan sedikit fluktuasi
+- **Top Performers**: Sumatera Selatan (2530 kkal), Kalimantan Barat (2356 kkal)
+- **Comparison**: Aceh konsisten dengan rata-rata nasional (2,044 kkal)
+
 ## 🚀 Quick Start
 
 ### Prerequisites
@@ -76,6 +95,9 @@ python -m src.pipeline --data data/energi_kalori_provinsi.csv --year 2024 --expo
 
 #### 3. 🌐 Interactive Dashboard
 ```bash
+streamlit run app/streamlit_app.py
+```
+*Access at: http://localhost:8501*
 ## 📁 Project Structure
 
 ```
@@ -118,9 +140,10 @@ python -m src.pipeline --data data/energi_kalori_provinsi.csv --year 2024 --expo
 ### Advanced Features
 - 🔬 **K-Means Clustering**: Group provinces by consumption profiles
 - 📊 **ARIMA Forecasting**: Simple time series prediction
-- 🌐 **Interactive Dashboard**: Streamlit web app with filters
+- 🌐 **Interactive Dashboard**: Streamlit web app with real-time filtering
 - 🧪 **Unit Testing**: Automated validation (7 tests)
 - 📱 **CLI Interface**: Command-line pipeline execution
+- 📸 **Visual Documentation**: Screenshots and comprehensive README
 
 ## 📊 Data Schema
 
